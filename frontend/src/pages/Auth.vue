@@ -17,6 +17,7 @@ const loading = ref(false)
 const error = ref('')
 const showPw = ref(false)
 const codeSent = ref(false)
+const devCode = ref('')
 
 // Login
 const email = ref('')
@@ -56,7 +57,8 @@ async function handleLogin(e) {
 async function sendCode() {
   error.value = ''; loading.value = true
   try {
-    await authApi.sendSignupCode(su.value.email)
+    const res = await authApi.sendSignupCode(su.value.email)
+    devCode.value = res.data.data || ''
     codeSent.value = true; step.value = 3
   } catch (err) {
     error.value = err.response?.data?.message || 'Failed to send code'
@@ -82,7 +84,8 @@ async function handleSignup(e) {
 async function handleSendResetCode() {
   error.value = ''; loading.value = true
   try {
-    await authApi.requestPasswordReset(resetEmail.value)
+    const res = await authApi.requestPasswordReset(resetEmail.value)
+    devCode.value = res.data.data || ''
     codeSent.value = true
   } catch (err) {
     error.value = err.response?.data?.message || 'Failed to send code'
@@ -267,6 +270,9 @@ const features = [
 
           <!-- Step 3 -->
           <form v-else-if="step === 3" @submit="handleSignup" class="flex flex-col gap-4">
+            <p v-if="devCode" class="text-[13px] font-mono font-bold text-center bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 rounded-lg px-3 py-2">
+              DEV — Code: {{ devCode }}
+            </p>
             <p class="text-[13px] text-secondary bg-accent-dim border border-accent/20 rounded-lg px-3 py-2">
               A 6-digit verification code was sent to <strong class="text-primary">{{ su.email }}</strong>
             </p>
@@ -318,6 +324,9 @@ const features = [
                 </div>
               </div>
               <template v-if="codeSent">
+                <p v-if="devCode" class="text-[13px] font-mono font-bold text-center bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 rounded-lg px-3 py-2">
+                  DEV — Code: {{ devCode }}
+                </p>
                 <div>
                   <div class="text-[12px] font-medium text-muted mb-1.5 uppercase tracking-wider">Code</div>
                   <input placeholder="6-digit code" v-model="resetCode"

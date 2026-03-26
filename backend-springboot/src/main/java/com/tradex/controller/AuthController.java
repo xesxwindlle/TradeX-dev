@@ -32,10 +32,10 @@ public class AuthController {
     }
 
     @PostMapping("/signup/send-code")
-    public ResponseEntity<ApiResponse<Void>> sendSignupCode(
+    public ResponseEntity<ApiResponse<String>> sendSignupCode(
             @Valid @RequestBody SendVerificationCodeRequest request) {
-        authService.sendSignupVerificationCode(request);
-        return ResponseEntity.ok(ApiResponse.msg("Verification code sent to " + request.getEmail()));
+        String code = authService.sendSignupVerificationCode(request);
+        return ResponseEntity.ok(ApiResponse.ok(code));
     }
 
     @PostMapping("/signup")
@@ -45,10 +45,10 @@ public class AuthController {
     }
 
     @PostMapping("/password/reset/request")
-    public ResponseEntity<ApiResponse<Void>> requestPasswordReset(
+    public ResponseEntity<ApiResponse<String>> requestPasswordReset(
             @Valid @RequestBody RequestPasswordResetRequest request) {
-        authService.requestPasswordReset(request);
-        return ResponseEntity.ok(ApiResponse.msg("Password reset code sent."));
+        String code = authService.requestPasswordReset(request);
+        return ResponseEntity.ok(ApiResponse.ok(code));
     }
 
     @PostMapping("/password/reset/confirm")

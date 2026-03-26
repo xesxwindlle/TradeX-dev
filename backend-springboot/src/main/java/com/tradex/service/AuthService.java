@@ -57,13 +57,13 @@ public class AuthService {
                 account.getRole().name(), account.getStatus().name());
     }
 
-    public void sendSignupVerificationCode(SendVerificationCodeRequest request) {
+    public String sendSignupVerificationCode(SendVerificationCodeRequest request) {
         if (accountRepository.existsByEmail(request.getEmail())) {
             throw new BadRequestException("An account with this email already exists.");
         }
         String code = IdGenerator.generateNumeric(6);
         codeStore.store(request.getEmail(), code);
-        emailService.sendSignupVerificationEmail(request.getEmail(), code);
+        return code;
     }
 
     public void signup(SignupRequest request) {
@@ -108,13 +108,13 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    public void requestPasswordReset(RequestPasswordResetRequest request) {
+    public String requestPasswordReset(RequestPasswordResetRequest request) {
         if (!accountRepository.existsByEmail(request.getEmail())) {
             throw new BadRequestException("No account found with that email.");
         }
         String code = IdGenerator.generateNumeric(6);
         accountRepository.saveVerificationCode(request.getEmail(), code);
-        emailService.sendPasswordResetEmail(request.getEmail(), code);
+        return code;
     }
 
     public void confirmPasswordReset(ConfirmPasswordResetRequest request) {
