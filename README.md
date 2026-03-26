@@ -10,7 +10,7 @@ A paper trading platform with real-time market data. Practice investing with liv
 | Backend | Spring Boot 3 (Java 21), MySQL 8, Kafka |
 | Market Data | Node.js + yahoo-finance2 |
 | Live Prices | Node.js WebSocket + Redis pub/sub |
-| Auth | JWT, BCrypt, email verification (Gmail SMTP) |
+| Auth | JWT, BCrypt, email verification (dev mode: code shown in UI) |
 
 ## Project Structure
 
@@ -34,6 +34,8 @@ TradeX/
 - **Watchlist** — Track symbols with live price updates
 - **Portfolio** — Holdings with P&L tracking
 - **Admin Panel** — User management, order history, market stats
+
+> **Dev Mode:** Verification codes (signup and password reset) are returned directly in the API response and displayed in the UI — no email required. To switch to production mode, configure Gmail SMTP in `application.properties` and update `AuthService` to call `emailService` instead of returning the code.
 
 ## Default Admin Account
 
